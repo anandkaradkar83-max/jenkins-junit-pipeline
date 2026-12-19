@@ -29,13 +29,9 @@ pipeline {
             }
         }
 
-        stage('Deploy to Staging') {
+ stage('Deploy to Staging') {
             steps {
-                bat '''
-                    mvn package -DskipTests
-                    if not exist "C:\\staging-app" mkdir "C:\\staging-app"
-                    copy /Y target\\*.jar "C:\\staging-app\\"
-                '''
+                bat 'mvn package -DskipTests && xcopy /Y /I target\\*.jar C:\\staging-app\\'
             }
         }
     }
